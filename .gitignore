@@ -1,0 +1,10 @@
+# local test / browser artifacts
+node_modules/
+.edge-profile/
+.chrome-profile/
+*.log
+
+# scratch reconnaissance data
+research/
+uu-unlimited/research/
+uu-byoapi/research/

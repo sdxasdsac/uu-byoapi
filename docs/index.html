@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>UU 模拟器 · 自接 API（自带密钥版）</title>
+  <meta name="description" content="UU 模拟器（uu.yonsai.cn）自接 API 用户脚本：填写自己的 OpenAI 兼容 API Key、Base URL 与模型 ID，不扣平台 UU 币对话费。">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="hero">
+    <span class="pill">非官方项目 · 自带密钥 · 无需购买服务器</span>
+    <h1>UU 模拟器 · 自接 API</h1>
+    <p class="lead">
+      给 <strong>uu.yonsai.cn</strong> 做的 <strong>自接 API（bring_own）</strong> 版本。<br>
+      用你自己的 OpenAI 兼容 API Key、Base URL 与模型 ID 游玩，对话不扣平台 UU 币；装入 Tampermonkey 即可使用。
+    </p>
+  </header>
+
+  <main>
+    <section class="grid single">
+      <article class="card card-api">
+        <div class="card-top">
+          <span class="tag">自带密钥版 · v1.0.0</span>
+          <h2>🔑 自接 API 用户脚本</h2>
+        </div>
+        <p class="desc">一键配置官方的 <code>bring_own</code> 模式：填写自己的 API Key、Base URL 与模型 ID，由你的 API 网关余额付费，不扣平台 UU 币对话费。</p>
+        <ul>
+          <li>左下角「自接 API」面板：填写密钥、拉取模型列表、查询中转站余额</li>
+          <li>留空 Base URL 默认 DeepSeek 官方 API，也可填任意 OpenAI 兼容网关/中转站</li>
+          <li>自动写入 <code>aiEngineSource: "bring_own"</code> 等官方设置字段，并在需要时补 <code>x-uu-engine-source: bring_own</code></li>
+          <li>可一键停用恢复平台模式、清除本机密钥</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="./uu-byoapi.user.js">安装用户脚本</a>
+          <a class="btn btn-ghost" href="./uu-byoapi.user.js" target="_blank" rel="noopener">查看源码</a>
+        </div>
+        <p class="note">官方规则：每部公开剧本自接 API 可免费试玩 20 个 AI 回合，用尽后需按官方规则一次性解锁（1000 UU 币起，签约原创作品以作者定价为准）；主创作者游玩自己的作品无需解锁且不限回合。解锁与扣费由服务器判定。</p>
+      </article>
+    </section>
+
+    <section class="steps">
+      <h2>怎么用</h2>
+      <ol>
+        <li>在 Chrome / Edge 安装 <strong>Tampermonkey（篡改猴）</strong> 或 <strong>Violentmonkey</strong> 扩展。</li>
+        <li>点击上面的 <strong>安装用户脚本</strong>，在扩展页面里点确认安装。</li>
+        <li>打开 <code>https://uu.yonsai.cn/</code> 并登录，左下角会出现 <code>自接 API · 未配置（点此设置）</code> 徽标。</li>
+        <li>点徽标，填写 <strong>API Key</strong>、<strong>Base URL</strong>（可选）、<strong>模型 ID</strong>，可先点「获取模型列表」再选择。</li>
+        <li>点 <strong>保存并启用</strong>，页面自动刷新；徽标变为紫色 <code>自接 API · 已启用 · 模型名</code> 即生效。</li>
+      </ol>
+    </section>
+
+    <section class="proxy">
+      <h2>可选：本地代理版（不装扩展）</h2>
+      <p>仍然不需要买服务器：把本仓库下载到本地，用 Node.js 18+ 运行即可。GitHub Pages 只能托管静态页面和脚本，不能运行下面的 Node 代理。</p>
+      <pre><code>git clone https://github.com/sdxasdsac/uu-byoapi.git
+cd uu-byoapi/uu-byoapi
+node server.js     # 浏览器打开 http://127.0.0.1:8788</code></pre>
+      <p class="small">仓库内附完整源码、代理、测试与 README。代理只监听本机 127.0.0.1，不会上传你的 Cookie 或 API Key。</p>
+    </section>
+  </main>
+
+  <footer>
+    非官方项目，与 UU 模拟器官方无关。脚本仅供学习与个人使用。
+  </footer>
+</body>
+</html>

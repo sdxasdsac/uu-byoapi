@@ -1,0 +1,15 @@
+{
+  "name": "uu-byoapi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UU模拟器自接 API（自带密钥）版本：Tampermonkey 用户脚本 + 零依赖本地代理",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run.js",
+    "check": "node --check uu-byoapi.user.js && node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
