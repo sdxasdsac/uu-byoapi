@@ -3,6 +3,7 @@ node_modules/
 .edge-profile/
 .chrome-profile/
 *.log
+android/build/
 
 # scratch reconnaissance data
 research/

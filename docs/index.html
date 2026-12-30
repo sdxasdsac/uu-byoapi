@@ -10,11 +10,11 @@
 </head>
 <body>
   <header class="hero">
-    <span class="pill">非官方项目 · 自带密钥 · 无需购买服务器</span>
+    <span class="pill">非官方项目 · 安卓 APK + 用户脚本 · 无需购买服务器</span>
     <h1>UU 模拟器 · 自接 API</h1>
     <p class="lead">
       给 <strong>uu.yonsai.cn</strong> 做的 <strong>自接 API（bring_own）</strong> 版本。<br>
-      用你自己的 OpenAI 兼容 API Key、Base URL 与模型 ID 游玩，对话不扣平台 UU 币；装入 Tampermonkey 即可使用。
+      用你自己的 OpenAI 兼容 API Key、Base URL 与模型 ID 游玩，对话不扣平台 UU 币。<strong>安卓手机直接下载 APK 即可使用，不用装任何扩展。</strong>
     </p>
   </header>
 
@@ -23,25 +23,38 @@
       <article class="card card-api">
         <div class="card-top">
           <span class="tag">自带密钥版 · v1.0.0</span>
-          <h2>🔑 自接 API 用户脚本</h2>
+          <h2>🔑 自接 API · 安卓版 / 用户脚本</h2>
         </div>
         <p class="desc">一键配置官方的 <code>bring_own</code> 模式：填写自己的 API Key、Base URL 与模型 ID，由你的 API 网关余额付费，不扣平台 UU 币对话费。</p>
         <ul>
+          <li><strong>安卓 App</strong>：内置 WebView + 自接脚本，开箱即用，无需 Tampermonkey</li>
           <li>左下角「自接 API」面板：填写密钥、拉取模型列表、查询中转站余额</li>
           <li>留空 Base URL 默认 DeepSeek 官方 API，也可填任意 OpenAI 兼容网关/中转站</li>
           <li>自动写入 <code>aiEngineSource: "bring_own"</code> 等官方设置字段，并在需要时补 <code>x-uu-engine-source: bring_own</code></li>
           <li>可一键停用恢复平台模式、清除本机密钥</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="./uu-byoapi.user.js">安装用户脚本</a>
-          <a class="btn btn-ghost" href="./uu-byoapi.user.js" target="_blank" rel="noopener">查看源码</a>
+          <a class="btn btn-primary" href="./uu-byoapi-android.apk">📱 下载安卓 APK</a>
+          <a class="btn btn-secondary" href="./uu-byoapi.user.js">安装用户脚本（电脑/支持扩展的浏览器）</a>
+          <a class="btn btn-ghost" href="./uu-byoapi.user.js" target="_blank" rel="noopener">查看脚本源码</a>
         </div>
         <p class="note">官方规则：每部公开剧本自接 API 可免费试玩 20 个 AI 回合，用尽后需按官方规则一次性解锁（1000 UU 币起，签约原创作品以作者定价为准）；主创作者游玩自己的作品无需解锁且不限回合。解锁与扣费由服务器判定。</p>
       </article>
     </section>
 
     <section class="steps">
-      <h2>怎么用</h2>
+      <h2>安卓手机怎么装</h2>
+      <ol>
+        <li>点击上面的 <strong>下载安卓 APK</strong>，下载到手机（文件名为 <code>uu-byoapi-android.apk</code>，约 62 KB）。</li>
+        <li>在通知栏或文件管理器里点开 APK；如果系统提示“未知来源应用”，允许你的浏览器/文件管理器安装这个应用即可（自签名包，非应用商店版本）。</li>
+        <li>桌面会出现紫色钥匙图标的 <strong>UU自接API</strong>，支持 Android 7.0 及以上。</li>
+        <li>打开 App，会自动进入 <code>https://uu.yonsai.cn/</code> 并登录，登录状态保存在 App 内。</li>
+        <li>点左下角「自接 API · 未配置（点此设置）」徽标，填写 <strong>API Key</strong>、<strong>Base URL</strong>（可留空）、<strong>模型 ID</strong>，点保存并启用即可开玩。</li>
+      </ol>
+    </section>
+
+    <section class="steps">
+      <h2>电脑 / 支持扩展的浏览器怎么用</h2>
       <ol>
         <li>在 Chrome / Edge 安装 <strong>Tampermonkey（篡改猴）</strong> 或 <strong>Violentmonkey</strong> 扩展。</li>
         <li>点击上面的 <strong>安装用户脚本</strong>，在扩展页面里点确认安装。</li>
@@ -57,7 +70,7 @@
       <pre><code>git clone https://github.com/sdxasdsac/uu-byoapi.git
 cd uu-byoapi/uu-byoapi
 node server.js     # 浏览器打开 http://127.0.0.1:8788</code></pre>
-      <p class="small">仓库内附完整源码、代理、测试与 README。代理只监听本机 127.0.0.1，不会上传你的 Cookie 或 API Key。</p>
+      <p class="small">仓库内附安卓 App 源码、用户脚本源码、本地代理、测试与 README。代理只监听本机 127.0.0.1，不会上传你的 Cookie 或 API Key。</p>
     </section>
   </main>
 
